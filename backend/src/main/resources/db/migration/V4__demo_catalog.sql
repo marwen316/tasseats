@@ -1,0 +1,1 @@
+INSERT INTO product(name_fr,name_en,price_cents,active,stock,description_fr,description_en) VALUES ('Harissa artisanale (démo)','Artisan harissa (demo)',650,true,20,'Produit fictif de démonstration','Sample demonstration product');
