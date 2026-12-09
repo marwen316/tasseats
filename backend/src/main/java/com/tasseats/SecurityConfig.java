@@ -16,6 +16,6 @@ class SecurityConfig {
  @Bean SecurityFilterChain security(HttpSecurity http) throws Exception {
   return http.httpBasic(org.springframework.security.config.Customizer.withDefaults())
    .csrf(c -> c.csrfTokenRepository(org.springframework.security.web.csrf.CookieCsrfTokenRepository.withHttpOnlyFalse()))
-   .authorizeHttpRequests(a -> a.requestMatchers(HttpMethod.GET,"/api/products").permitAll().requestMatchers("/api/admin/**").hasRole("ADMIN").anyRequest().denyAll()).build();
+   .authorizeHttpRequests(a -> a.requestMatchers(HttpMethod.GET,"/","/index.html","/*.js","/*.css","/favicon.ico","/api/products").permitAll().requestMatchers("/api/admin/**").hasRole("ADMIN").anyRequest().denyAll()).build();
  }
 }
