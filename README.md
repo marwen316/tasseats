@@ -1,8 +1,10 @@
 # TASSEATS
 
-Boutique alimentaire mono-vendeur France, FR/EN.
+Boutique alimentaire France FR/EN. Développement en cours, non destiné à la production.
 
-## Local backend
-Java 21, Maven, Docker. Set DB_PASSWORD in your shell, run `docker compose up -d`, then `cd backend && mvn spring-boot:run`. GET http://localhost:8080/api/products returns active products (initially empty).
+## Local
+Java 21, Maven, Node 22, Docker. Définir DB_PASSWORD et ADMIN_PASSWORD dans le shell. Lancer docker compose up -d, puis cd backend && mvn spring-boot:run. Dans un autre terminal cd frontend && npm install && npm start.
 
-Angular storefront/admin, authentication, Stripe Checkout and S3 are planned, not implemented. No real payments. Never commit secrets.
+Catalogue public GET /api/products. API admin /api/admin/products (HTTP Basic, utilisateur admin, mot de passe via environnement; HTTPS obligatoire hors localhost). Pour les mutations récupérer GET /api/admin/csrf et transmettre le cookie et le token dans l'en-tête indiqué. Aucun compte admin si ADMIN_PASSWORD absent. Authentification provisoire pour développement uniquement.
+
+Interface admin, stockage médias, commandes et Stripe restent à implémenter. Ne jamais committer de secrets.
